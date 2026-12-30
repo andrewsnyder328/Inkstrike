@@ -1,0 +1,387 @@
+# Direction | Why players come back | Motivation
+> Give a newcomer a move they want to try, an experienced player a reason to change plans, and both a way to see why the last exchange went wrong.
+A new player jumps at a friend and gets knocked out of the air. On the next approach they stop just short. The friend swings at empty space. The newcomer steps in and lands a hit. That tiny reversal of roles captures much of the appeal. Their first loss taught them something they could use.
+## Three kinds of satisfaction
+Four studies by Ryan and colleagues connect perceived competence and autonomy to enjoyment. In the multiplayer survey, relatedness also predicted enjoyment and future play. These are associations across games. They suggest questions to ask about a fighter. [mot]
+| Player need | An experience worth designing | Evidence to look for |
+| Competence | “This time I knew when to block.” | A correct answer used again, unprompted, against a new opponent. |
+| Autonomy | “That was my way of winning.” | Players defend different choices from the same situation. |
+| Connection | “Run it back. I want to try something.” | Friends teach, spar, spectate or arrange another set. |
+## Leave room for a life outside ranked play
+Interviews and life narratives across competitive gaming and taekwondo suggest that commitment fluctuates. In a voluntary survey of 46,686 Strive respondents, newer players showed particular interest in characters, story and solo activities. Neither sample represents every buyer. Make it easy to come back after a break, relearn one favorite and play a satisfying short session. [cont] [survey]
+! Ask three people what would bring them back tomorrow. A rivalry, a favorite character and a more reliable anti-air are three different design leads. Record which promise the first build will keep.
+
+# Direction | The second move in a mind game | Counterplay
+> Depth appears when an opponent can learn your habit, punish it and become predictable in the process.
+Gingold builds a model of fighting games from real-time variations on rock, paper, scissors. Sirlin distinguishes an especially powerful option from one that makes alternatives pointless. Apply those ideas by writing the exchange down from both sides. [rps] [sir]
+## A close-range example with invented numbers
+After a blocked attack, assume the attacker can threaten a quick strike or a throw. A defender can hold guard or attempt a throw escape. For this example a mistimed escape loses to a delayed strike. Values are net damage dealt by the attacker. A negative value means the defender scores damage.
+| Attacker’s plan | Defender guards | Defender attempts escape |
+| Timed strike | 0 | +30 |
+| Throw | +20 | 0 |
+| Feint, then strike | -5 from a punish | +18 |
+The first two rows alone tell a useful story. If the defender guards with probability p, a throw returns 20p and the strike returns 30(1 - p). They tie at p = 0.60. Against someone guarding 80% of the time, the throw returns 16 on average versus 6 for striking. The third row loses to the strike in both columns. Give that feint a different purpose or remove it.
+## Where the model breaks
+Real rewards include distance, risk of losing the round, future habits and meter. A feint that steps back might bait a costly reversal, adding a third defensive column that rescues the feint. A single correct response inside a guaranteed punish can be the payoff for an earlier decision.
+Also test **option selects**, where the game resolves the same inputs differently depending on contact. For instance, a player might input a follow-up every time but get it only when the first attack connects. That can remove an intended commitment. [opt]
+! Have each player repeat one strong plan until the other finds an answer. Swap roles. Ask where the first player could adapt again. If the exchange stops, identify what closed it.
+
+# Combat | The space between fighters | Neutral and movement
+> Before either player lands a blow, a small step can change which attacks are safe to attempt.
+**Neutral** is the contest before either side has established pressure. A **poke** attacks a useful area at modest risk. A **whiff** is a miss. Maj’s examples show how entering and leaving poke range can provoke a miss and how hesitation can make room for a throw. [maj]
+@space
+## Give movement a price
+Make walking precise enough to stop at a meaningful boundary. Decide how soon a dash can block, how much air movement can change after takeoff and whether retreat gives up the corner. Backward speed, reach, stage width and timer rules together determine whether a player with the lead can avoid contact indefinitely.
+A projectile can occupy a lane while its owner advances. Compare its recovery with a jump over it, the cost of slowly guarding forward and the reward for anticipating it. If the best answer requires one character-specific tool, audit the rest of the roster.
+## A grounded experiment
+Let one player control the middle with a long poke. Give the other a fast walk, a short punish and a committed jump. Add an anti-air, a move aimed at airborne opponents. Check how often each approach succeeds when anticipated and when surprising. Vary one of walk speed, poke recovery or jump arc at a time.
+! Start the same duel at mid-screen, one step farther out and near the wall. If every range produces the same button, investigate reach, recovery, movement and reward before adding moves.
+
+# Combat | Who gets to act first? | Frame timing
+> Count from the first actionable simulation step. Check whether the move reaches before declaring a punish guaranteed.
+A **tick** is one simulation update. At 60 ticks per second each lasts about 16.67 ms. Here, a five-frame attack first hits on its fifth tick. Some displays count only the four preceding ticks. The Killer Instinct guide documents this exact mismatch. [ki]
+**Advantage** is the defender’s first free tick minus the attacker’s. At +2, the attacker acts two ticks earlier. Below, A and B both try a normal strike immediately. Both are in range and neither is invulnerable.
+@time
+## Four timing questions
+**Can I interrupt?** A’s five-frame follow-up reaches tick 5. B starts on tick 3, so a four-frame reply reaches tick 6. B loses the race but could have guarded. A gap can be too short for an ordinary attack.
+**Can I punish?** After A is blocked at -5, B’s immediate five-frame attack can hit before A recovers. A later start, pushback out of range, an available cancel or a special defensive rule can invalidate the claim.
+**Can I link?** If A is +6 on hit and the next strike needs five ticks, it can start immediately or one tick late and still connect during stun, assuming the target remains hittable.
+**Can I react?** Measure from the first recognizable cue until inputs close. A cue on tick 12 and a cutoff at the start of tick 22 leave ten ticks before display and input costs. Test against several threats together. [react]
+! Step through first and last active-frame contact at close and tip range. Check standing, crouching and airborne targets. Write down who can act, guard or cancel on each tick.
+
+# Combat | Why a punch connects | Collision and hitstop
+> The picture makes a promise about reach. Collision rules determine whether the game keeps it.
+A **hitbox** is an attack’s threatening area. A **hurtbox** is where a target can be hit. A **pushbox** governs bodily separation. Separate throw eligibility, projectile interactions, facing and armor from raw overlap. An invulnerable region ignores specified hits. Armor usually allows an attack to continue through a qualifying hit.
+| Phase | Author explicitly | Bug to look for |
+| Before contact | Movement, limb exposure and target type | A long poke retracts its vulnerable arm before it can be punished. |
+| Contact | Active regions, clash or trade rule, prior hit IDs | Side order decides two simultaneous hits, or a single hit lands twice. |
+| After contact | Recoil, pushback, stun, freeze and cancels | The same answer works mid-screen and silently fails near a wall. |
+## Freeze can change the rules
+**Hitstop** briefly freezes motion at impact. **Hitstun** and **blockstun** limit what the target can do afterward. State which clocks, projectiles, assists, inputs and buffers advance during the freeze. A translated Sakurai column describes how a long freeze exposed participants to third parties. [stop]
+In Strive’s beta, jump attacks often beat anti-airs because their vulnerable regions were small relative to their striking regions. Rivals of Aether documented changes to the start of a rising hitbox and the shape of an aerial. Both illustrate why speed and damage alone can miss the cause. [arc] [riv]
+! Sweep the distance one game unit at a time. Compare prediction from silhouettes alone with actual contact. Replay surprising results with regions visible, including mirrored sides and simultaneous hits.
+
+# Combat | Pressure that rewards a read | Offense and defense
+> Make the attacker earn a threatening situation. Let the defender recognize where they took the risk, even if the decisive choice came earlier.
+Decide what guard covers. In one common scheme, standing guard stops overheads and crouching guard stops lows. Throws challenge both. Crossing behind a target can reverse the required direction. A dedicated guard button changes that problem. Write the exact facing rule for a side switch.
+| Attacker | Defender’s plausible answer | Attacker’s next adjustment |
+| Repeats a tight string | Keep guarding or spend a push-away resource. | Stop short to bait spending or approach for a throw. |
+| Leaves a small gap to catch a jab | Keep guarding or risk an invulnerable reversal. | Wait and punish a missed or blocked reversal. |
+| Walks forward for a throw | Interrupt the walk, escape the throw or leave the ground if allowed. | Pause outside throw range and catch the attempted escape. |
+## Who gets a decision on wake-up?
+After a knockdown, a **meaty** places an active attack over the defender’s first vulnerable tick. A **reversal** begins on the first legal tick. Whether it survives the attack depends on its properties. Test delayed rises, throw protection, safe jumps and the cost of guessing wrong. A safe jump is timed to attack normal wake-up yet land in time to guard a slower reversal.
+Fantasy Strike lets a player counter an anticipated normal throw by releasing the controls. The simple action carries risk because it also gives up guard. That makes execution cost and decision cost separate design levers. [yomi]
+! Record guard, delayed escape, jump, jab and reversal against the same setup. Look for one timing that covers every branch. Test the counter with a human who does not know which branch is next.
+
+# Combat | What one opening buys | Combos and agency
+> A combo gives the attacker a chance to express skill. Its other cost is how long the defender waits to matter again.
+A **link** starts after the previous move recovers. A **cancel** replaces part of a move with another action. A **hit confirm** means recognizing contact in time to choose a follow-up. A **reset** willingly ends guaranteed damage to threaten a new opening. Show these states distinctly in training.
+## Give the same starter different endings
+| Example route | Reward out of 100 life | Best reason to choose it |
+| Reliable | 18 damage, gain one stock | Secure the round at 17 remaining life or build a reserve. |
+| Carry | 15 damage, move to wall | Threaten a trapped opponent who has no escape stock. |
+| Spend | 27 damage, cost two stocks | End the round from 25 without another risky approach. |
+| Switch | 13 damage, reverse sides | Escape your own corner and turn the stage around. |
+The Strive team reported that one simple route overshadowed alternatives during beta. Killer Instinct instead lets defenders try to break sequences, with lockouts for mistakes and counter breakers for the attacker. These choices affect how much of a long conversion is interactive. [arc] [break]
+## Make termination a property of the rules
+Check whether a juggle restores its starter, position, resources and hit permissions. Reduce the remaining juggle allowance on every extension or enforce a reliable escape or knockdown. Damage scaling alone can still leave a time-wasting loop. Include wall rebounds, assists and meter gain in the audit.
+! Compare equal-damage routes with different durations. Log total time and longest uninterrupted time without a meaningful defensive action. A low-probability escape and a forced cinematic deserve separate labels.
+
+# Combat | Meter, momentum and the clock | Round economy
+> Resource design works when spending now changes a decision both players will face later.
+Capcom introduced Street Fighter 6’s Drive as six stocks shared by five techniques. Depletion causes Burnout and makes a corner wall impact particularly dangerous. In Strive’s beta, a wall break could exchange corner pressure for increased meter gain. Both tie geography to future options. [drive] [arc]
+## Trace one unit from source to consequence
+| Decision | Design question | Risk to test |
+| Earn | On attack, defense, taking damage or time? | The leader funds another attack before defense recovers. |
+| Spend | Power, mobility, escape or cancel? | One spend wins on damage, safety and position. |
+| Empty | Which tools vanish and how does recovery start? | Losing the escape also prevents the play needed to refill. |
+| Carry | What persists across rounds or stocks? | Sacrificing a round becomes automatic, or saving never pays. |
+## Comebacks and match structure
+Distinguish a lower score from diminished future power. At one life a fully capable player can still threaten a comeback. Losing a partner, mobility or defensive options may remove that threat. Explicit comeback bonuses can keep hope alive but also make taking the lead feel costly. [slope]
+Tune life, chip damage through guard, round count, timer and stage width together. A short clock makes a lead more valuable. More rounds can let players adapt and reset resources. Specify timeouts, ties, simultaneous knockouts and timer behavior during supers. Tekken 8’s 2025 policy addressed health, advantage, scaling and chip separately. [heat]
+! Compare the same deficit at mid-screen and in the corner with full and empty meter. Count credible escape attempts, timeouts and openings needed to win. More life may lengthen a trap without creating a decision.
+
+# Combat | A roster of different plans | Character design
+> Someone should want to pick a fighter from a single pose. After ten matches they should still be discovering reasons to stay.
+Street Fighter 6’s leads described affection and story relevance as priorities for returning characters. Strive’s designers described stored meter boosting Giovanna’s damage, helping a novice who forgets to spend while giving a veteran a reason to save. A good identity can reach both audiences. [story] [gio]
+## Write a one-sentence game plan for each fighter
+| Starting concept | What the player wants | What the opponent can exploit |
+| Keep-away specialist | Occupy a lane, force a jump, anti-air. | Move forward during recovery and deny the next setup. |
+| Grappler | Trade space and patience for close throws. | Keep moving outside grab range and punish failed entries. |
+| Rushdown fighter | Get close, then vary attack timing. | Challenge a risky entry and push back to long range. |
+| Stance specialist | Switch tool sets to fit the situation. | Recognize the transition and pressure the missing tool. |
+These are prompts. Give each concept a distinctive rhythm, silhouette, voice, signature action and failure pose. Include body-size variation in testing. A short opponent can invalidate a carefully authored sequence. A shared system can also erase differences by giving everyone the same best way in.
+## Design for the opponent too
+Riot described problems when strong lead characters also excelled as assists, and when a ranged specialist performed too well up close. Ask whether opponents can reliably reach the situation in which the intended weakness matters. [live]
+! Remove the signature move in a test build. If the plan barely changes, the move may be decorative. If the fighter collapses, check for backup routes and whether one counter shuts down the entire matchup.
+
+# Formats | What changes outside a 2D duel? | 3D, platform and tag
+> Ask what a player earns by forcing someone backward. The answer changes the map, controls, camera and even the unit of balance.
+## 3D duels add an axis
+Virtua Fighter’s guide describes evasion, circular attacks, walls and open edges. A linear strike might be strong against retreat but weak to a sidestep. A wall can turn the same hit into a combo, while an open boundary can decide the round. Tekken 8’s training update included lateral steps, walks and backdash as repeatable responses. [vf] [step]
+**Test** left and right movement on either side, then repeat at an angled wall. Record when tracking locks, how the fighter realigns and whether the camera ever flips the player’s intended escape. Compare ring-out risk across stages.
+## Platform fighters turn damage into displacement
+In Nintendo’s rules, rising damage can launch a fighter farther, and a displaced player can still try to return. Rivals of Aether II reduced the area for catching a ledge, changing the opponent’s opportunity to intercept. [smash] [ledge]
+**Test** a launcher from center and edge, at different damage totals, with jumps remaining or spent. Vary steering during launch, recovery paths, landing lag and platform height. Track survival and risk to the pursuer. Check legibility at maximum camera zoom-out.
+## Tag games make combinations the unit of balance
+In 2XKO 1.1.5, switching after an assist missed gained three frames of recovery. Hit and block cases kept their timing. This directly targets an approach that is too easy to cover with a partner. [tag]
+! Run each pair in both orders. Try an assist that hits, misses, is blocked or gets interrupted. Identify the active fighter, the required guard direction and whether the next forced sequence can repeat before the assist refreshes.
+
+# Formats | Where realism earns its place | Arena, brawler and simulation
+> A simulation can reward pacing, positioning and preserving capacity over a whole bout. Decide which consequences a player can anticipate and manage.
+## A combat-sport prototype
+EA’s UFC 5 update raised the stamina price of blocked, missed and evaded standing attacks and put conditions on particular grappling transitions. Its damage model represents accumulating injuries as changes in performance and possible stoppages. These are game rules and do not validate a real-world model. [ufc] [inj]
+| Layer | Rule to prototype | Diagnostic question |
+| Distance | Separate outside range, pocket, clinch and ground positions. | Does each entry risk a counter and offer an exit? |
+| Fatigue | A short reserve recovers between bursts. Repeated overuse reduces the next refill. | Can a player deliberately slow down to recover? |
+| Grappling | Display position, legal transitions, time and energy cost. | Can the defender anticipate a transition without staring at menus? |
+| Scoring | Publish the game’s judging priorities and explain each round. | Can two observers justify the decision or stoppage from the record? |
+Run patient, high-volume and grappling styles over the full bout. Disable accumulated penalties for a comparison. If a small early lead consistently removes every route back, soften compounding losses or give recovery a tactical cost.
+## Two neighboring genres
+**Free-movement arena.** A Sparking! ZERO patch adjusted target retention, reacquisition and camera distance. Test elevation, obstacles and swaps. Count unseen hits while the camera searches for the target. [arena]
+**Crowd brawler.** Sloclap describes scheduling primary and secondary threats in Sifu. Vary the number and direction of attackers independently of health. Check that relocating or throwing one opponent creates useful space. [crowd]
+! Decide which experience should survive a stripped-down prototype. A tense choice between conserving energy and pursuing a finish requires a different first build from a fast aerial chase.
+
+# Player experience | Make inputs predictable | Controls and execution
+> A missed command and a command the player never intended are both failures worth counting.
+Separate physical input, command recognition and move legality. Record each press and release with facing and tick. Track charge, diagonal tolerance, motion windows, leniency for nearly simultaneous buttons and precedence when several commands match. Decide what opposite directions mean on digital devices. Make those rules visible.
+## Three mechanisms with different effects
+| Mechanism | Purpose | Cost of overdoing it |
+| Command window | Accept a motion spread across multiple ticks. | An old forward step turns the next special into a different move. |
+| Action buffer | Hold an early command until it becomes legal. | A stale attack comes out after recovery even though the player wants guard. |
+| Input delay | Postpone when the simulation uses a sample. | Every decision feels late and reactions have less time. |
+Fantasy Strike describes an eight-frame buffer. Strive 2.00 specifically suppressed Blue Psych Burst during four ticks before wake-up. One makes precision easier. The other avoids an unwanted interpretation in a particular state. [fs] [wake]
+## Simplification changes the contest
+Street Fighter 6 distinguishes Classic, Modern and context-sensitive Dynamic, the last limited to certain offline modes. Compare access to every move, one-button reactions, charge preparation, repeatability and choice of combo ending. A blanket damage change cannot by itself equalize the ability to threaten an instant response. [ctrl]
+! Build a library of intended and near-miss inputs on pad, keyboard, stick, leverless and adaptive devices. Replay facing changes, buffer boundaries and held directions through hitstop. Show which command won, when and why.
+
+# Player experience | Make the pose tell the truth | Art and animation
+> A five-tick strike can be too fast to defend on sight and still be easy to recognize afterward. Those are different animation tasks.
+Cartwright’s Skullgirls talk shows how silhouette, anticipation, smears and varied pose holds work inside a fixed attack budget. Kamei’s Street Fighter V presentation treats the gameplay camera, stage color separation and distortion at screen edges as art-direction problems. [cart] [art]
+## Draw one attack backward from its job
+| Moment | What the player should see | What to inspect |
+| Ready | Which fighter, facing, stance and distance. | Reduce to silhouettes. Check both sides and alternate costumes. |
+| Anticipation | The first cue that distinguishes this threat. | Stop clips at successive ticks. Ask when a viewer can identify the threat. |
+| Active | The limb or weapon reaching into danger. | Compare perceived range with collision data at center and corner. |
+| Recovery | Where the attacker remains exposed. | Hide training overlays. Ask where the punish window ends. |
+## Choose a pipeline that can survive revisions
+Hand-drawn sprites support deliberate shape changes but multiply cleanup, alternate looks and rework. A 3D rig can share animation across outfits, yet needs pose correction, lighting, effects and camera checks. Granblue’s developers describe hand-directing the silhouette of a cape at additional cost. [gran]
+Test one character at game scale before approving concept art. Animate weight shifting into a planted foot, a missed strike returning to stance and distinct reactions to light and heavy hits. Match the motion and root displacement to gameplay on every authored tick.
+! Show the same attack in silhouette, at full fidelity and on a compressed stream. Collect attack recognition, reach prediction and perceived weight separately. If cloth or sparks obscure the decisive limb, fix the overlap first.
+
+# Player experience | Make impact informative | Sound, effects and camera
+> The player needs to distinguish a hit, block and miss in time to choose the next action. A spectacular effect that hides the answer has a measurable cost.
+Lin and colleagues examined 19 features across 16 action games selected using review analysis. Their findings point to hitstop, coherent sound and camera control as promising variables. This was exploratory evidence. The study cannot prescribe freeze lengths for a new game. [impact]
+## Design four outcomes for the same swing
+| Outcome | Picture and motion | Sound and optional vibration |
+| Miss | Follow-through, clear empty space, no contact flash. | Air movement only. Leave room for a punish cue. |
+| Block | Guard posture, distinct spark shape and separation. | Short, recognizable guard transient. |
+| Clean hit | Recoil follows strike direction. Brief contact hold. | Layer attack texture with a clear impact onset. |
+| Counter hit | Emphasize the interruption and extra opportunity. | Distinct accent that survives a dense mix. |
+Killer Instinct’s audio team prioritized receiving, dealing and blocking damage. Movement cues and music ducking helped make space for information. Let music mark the stage, character or last round, while leaving attack timing audible. Test commentary, dialogue, the crowd and repeated voice lines together. [audio]
+## Keep eyes near the fight
+Strive’s beta experimented with moving the Burst indicator with health and received feedback about camera effects disrupting visibility. Capcom described Drive colors with spectators in mind. Add shape, position or motion to critical colors. Use stable side ownership, readable stocks and an obvious timer. [hud] [spec]
+! Compare two impact treatments in alternating order with identical underlying timing. Ask how powerful each felt, then score correct follow-ups on hit and restraint on block. Retest with shake and flashes reduced.
+
+# Player experience | Access starts at first launch | Accessibility
+> A player who can fight but cannot select a character, read a remapped prompt or accept a rematch still depends on someone else.
+Xbox’s input and cue guidelines address action remapping and redundant sensory channels. Mortal Kombat 1 documents first-launch narration and adjustable fight signals for distance, blocking and arena boundaries. Killer Instinct’s postmortem describes collaboration with blind player SightlessKombat. Use guidance to prepare tests and disabled players’ experience to improve them. [xag] [xag2] [mk] [audio]
+## Walk the entire journey
+| Access need | Provide | Verify |
+| Motor | Remap actions including chords. Offer alternatives to holds and repeated taps. Support digital navigation. | Remap throw once. Inspect menus, lessons, command list, both local profiles and rematch. |
+| Blind or low vision | Spoken menus, scalable high-contrast text, spatial cues, distance and meter indicators. | Boot without help, identify facing, find an opponent and learn where the wall is. |
+| Deaf or hard of hearing | Caption important speech, identify speakers and duplicate gameplay sounds visually. | With sound muted, identify the cue, its source and its timing. |
+| Sensory and cognitive | Reduce shake, flash and background motion. Offer slow practice, plain language and replayable steps. | Keep essential tells visible and allow instruction to be paused and repeated. |
+## Keep the information fair
+An assistive cue should reveal the intended fact at the intended time. If an overhead and low deliberately share an opening pose, an audio signal that identifies the branch earlier changes the contest. Compare cue onset and usefulness across channels. Provide independent volume controls and check mono output.
+! Recruit and compensate players with different access needs early. Observe first launch through a full set on their own configurations. Record each point where a helper intervenes. Recheck after every menu or control change.
+
+# Player experience | Teach a reason to act | Onboarding
+> Start with a problem the player has seen. Teach one response, remove the prompt and create a situation in which using it would be wrong.
+A 2023 study compared two tutorials with ten novices. The experimental group completed all sub-lessons, versus an average of 75% for the existing tutorial. Subsequent mean AI opponents beaten were 2.6 and 1.2 respectively. The performance difference was statistically inconclusive. Completion and transfer need their own measures. [tut]
+## A first lesson that fits inside a match
+| Beat | What happens | What to observe |
+| 1. Encounter | A rival repeatedly jumps in. Let the player try a response. | Does the player see where the threat begins? |
+| 2. Explain | Freeze before the jump lands. Show the anti-air, its range and the player’s actual binding. | Can they describe when it works? |
+| 3. Rehearse | Repeat at normal speed with immediate reset. Show early, late or out of range. | Did they choose correctly and execute in time? |
+| 4. Discriminate | Mix jumps with grounded approaches. Fade every hint. | Do they wait when an anti-air would miss? |
+| 5. Transfer | Change distance, side and opponent. Later, play a human. | Can they do it again without a reminder? |
+## Let curiosity set the next lesson
+Surface one optional tip from a recent exchange. After a blocked heavy attack, offer a punish drill. After a dropped combo, show the earliest and latest legal continuation. Keep advanced systems in searchable, skippable lessons and let returning players start with a short refresher.
+! Report attempts per eligible jump, successful stops per attempt and false alarms per grounded approach. Repeat next session without review. A high success rate on a handful of obvious jumps can hide missed opportunities.
+
+# Player experience | Turn a loss into a drill | Training and replay
+> The best moment to teach a matchup may be seconds after the player lost to it. Preserve the state that made the problem hard.
+Riot’s 2XKO update lets a player take over either team in a replay and reset. Chris Huval describes using rollback for rewind in Them’s Fightin’ Herds. A Tekken 8 update made older replay data unplayable. Together these point to a technical opportunity and a preservation cost. [rep] [herd] [tk]
+## From the result screen to a new decision
+**Find it.** Jump to a knockdown, blocked attack, lost resource or decisive opening. Scrub and step one tick at a time. Show inputs for both players, facing, state, move name, active frames, advantage, stun and available resources. Make collision overlays and timing bars optional.
+**Try it.** Restore both fighters’ actual positions, life, meter, corner, cooldowns and random state. Allow takeover on either side, instant retry, speed control and reset to saved marks. Explain that replayed inputs remain fixed when a new choice would make the opponent change plans.
+**Vary it.** Record several opponent sequences. Randomize their order and delay, including doing nothing. Offer guard after first hit, reversal after block, throw escape and recovery options. Mark whether a sequence was guaranteed, escaped or interrupted.
+**Keep it.** Save the build, rules and content version with inputs. Warn before incompatible patches. Offer a rendered clip or previous build playback where feasible. A video preserves observation but cannot support interactive takeover.
+## Test recognition under pressure
+Try the same overhead in isolation, then mix in low attacks, movement and an empty approach. Compare late blocks with false alarms. A player can pass the drill by anticipating the only possible response. What players call the **mental stack** is the set of threats competing for attention. [react]
+! Give a tester a replay where a punish fails because of distance. Time how long it takes to reproduce it, find a reaching move and land it against randomized defense. Watch for confusion over whose advantage is displayed.
+
+# Player experience | Give solo play a purpose | AI and progression
+> A teaching opponent, a believable rival and a final boss serve different players. Treat each as a distinct design job.
+A report on Capcom’s CEDEC talk describes opponents repeating an unsafe move so players can learn a punish, alongside more capable tactical behavior. Bandai Namco presents Tekken’s ghosts as imitations of player habits. How convincingly they reproduce a particular person remains a testable question. [ai] [ghost]
+| Role | How to behave | What could go wrong |
+| Teacher | Repeat a readable tactic, leave an opening, then introduce one variation. | The student memorizes a script that fails against people. |
+| Sparring rival | Prefer certain ranges, commit to choices, make believable errors and adapt gradually. | Perfect counters reveal access to information the player lacks. |
+| Boss | Announce a rule exception and reward learning its pattern. | Hidden immunity teaches the wrong lesson about standard combat. |
+## Build difficulty from separate knobs
+Give each bot a view of public state with a controllable observation delay. Choose a goal, pick a legal action, commit and attempt an input. Vary planning, awareness, timing variance, execution and willingness to take risks independently. Record what the bot knew before responding. A formidable opponent can have readable habits.
+## Reward investment beyond winning
+A modest arcade ladder can give a chosen fighter an introduction, a rival with a distinct tactic, a climax and an ending. Challenges can reward spacing, defense and resource use. Let players unlock illustrations, dialogue, cosmetics or personal records. Keep competitive attributes consistent. Test saving, difficulty changes and retries without requiring a ranked detour. [survey]
+! Ask a solo player to describe a rival’s habit, demonstrate the counter and name a reason to try another character. Compare that with what a returning competitive player wants from a five-minute warm-up.
+
+# Engineering | One set of combat rules | Simulation and tools
+> A bug is much cheaper to fix when a designer can replay it, inspect the first wrong tick and save the case as a permanent test.
+GGPO’s guide requires deterministic simulation for its rollback model. The same starting state and inputs must produce the same next state. Capcom’s Fighter Tool account describes concurrent character-data edits and in-game comparisons. Together they suggest a useful small-team toolchain. [ggpo] [tool]
+## A proposed tick order
+| Step | Contract to write down |
+| 1. Sample | Normalize device inputs, record facing, identify commands and test legality. |
+| 2. Advance | Apply allowed transitions and movement. Apply freeze rules to each clock. |
+| 3. Gather | Compute regions and collect all candidate contacts from a common state. |
+| 4. Resolve | Apply explicit rules for throws, clashes, armor, trades, hit limits and side changes. |
+| 5. Commit | Apply damage, stun and resources. Emit named events. Save the state for replay. |
+This order is a design choice. If two attacks land together, iterating player one first must not accidentally grant priority. Specify whether a last-tick hit precedes timeout. Mirror every contentious test and compare results.
+## Put tunable values in data
+Give each move an ID, input, preconditions, timing, per-tick movement and regions, hit and block outcomes, resource events, cancel targets and presentation cues. Validate impossible intervals and unknown transitions. Show the same data in a scrubber and in training. Let sound and effects change without rewriting combat logic.
+! Save a seed, initial state, version and inputs. Restore from multiple points. Compare every gameplay field at the same confirmed tick across supported builds and devices. Investigate the first mismatch, including random state, iteration order and rounding.
+
+# Engineering | Follow a press to the screen | Latency and performance
+> A smooth frame counter cannot tell you how old an input was when the player finally saw its result.
+Hogge’s measurement presentation follows a press through input sampling, game update, rendering and the display. The method transfers to fighters. At 60 ticks per second, spending one extra tick waiting adds about 16.67 ms before any other costs. [hog]
+@pipeline
+## Measure two different endpoints
+**Earliest response.** Film a button-linked light beside a fixed screen region that changes when the simulation accepts the input. Count camera frames between the light and visible change. At 240 frames per second, 12 frames correspond to about 50 ms. Report camera resolution and display position. Repeat at varied phases relative to refresh.
+**Readable response.** Repeat with the actual attack animation. If the test flash is prompt but the windup looks late, inspect pose contrast, animation blending and camera movement. If both lag, inspect device sampling, queued rendering, synchronization and display settings.
+## Budget for the worst credible fight
+At a 60 Hz presentation target there are about 16.67 ms between frames. NetherRealm’s shipped Injustice 2 traces show a seven-frame rollback plus current tick around 13 ms when idle and 21 ms in a spike involving mesh and particle work. The latter exceeds the interval. Treat the trace as a warning about workload variance. [stall]
+! Run effects-heavy fights on the slowest supported hardware. Report median and 95th-percentile press-to-pixel time, late frames and stalls by controller and display mode. Compare local, training and online play under equivalent settings.
+
+# Engineering | Rollback without guesswork | Online simulation
+> Rollback keeps local play moving by predicting missing remote input. A wrong prediction costs computation and sometimes visible information.
+## Follow one missing input
+@roll
+Suppose the remote player actually jumped on tick 40. On learning that after simulating 42, restore the state just before 40, apply the corrected input and replay through 42 before advancing. Skip rendering obsolete steps. The correction can erase visible startup even if the final state is correct. [ggpo]
+**Bound the cost.** Choose a prediction limit and a policy for waiting, pausing or ending a failed match. A small input delay can reduce correction length at the cost of responsiveness. Test both sides for uneven correction. A displayed round-trip ping alone cannot tell you how often predictions fail.
+**Separate lasting results from effects.** Keep gameplay independent of particles, audio and wall-clock time. Give transient events stable identifiers so re-simulation can suppress duplicates or reconcile them. Confirm outcomes before granting wins or rewards. Check false hit sounds and repeated KO announcements.
+## Network topology is another choice
+Riot describes switching from peer-to-peer to client-server coordination for four-player matches, plus time synchronization, match validation and spectator snapshots. A two-player prototype can have different bandwidth, operations and trust needs. Simulate under real network conditions while moves are still cheap to change. [net]
+! Inject constant delay, jitter, bursts of loss, one-way asymmetry, clock drift and a slow device. Compare both views for corrected ticks, stalls, remaining visible cue time and repeated effects. Require identical confirmed outcomes in the test corpus.
+
+# Engineering | Find a fair match quickly | Matchmaking and services
+> An even contest that never starts helps nobody. A fast queue that repeatedly feeds a newcomer to the same expert has its own cost.
+Separate **skill estimate**, **display rank** and **search policy**. TrueSkill models uncertainty alongside skill. Strive’s ranked design included character-specific placements and a starting floor for someone who had reached the top rank on another character. Consider an account-informed starting estimate with uncertainty for each new fighter. [skills] [rank]
+| Situation | Policy to try | Watch for |
+| First session | Short placement period, explicit practice option and fast correction of a mismatch. | New accounts dominating beginners or genuine beginners trapped too high. |
+| Quiet region | Expand the skill window gradually. Show connection quality and allow a choice. | Very long waits, immediate repeats and distant matches that drop cues. |
+| Team queue | Account for party size, role and coordination. Test several queue sizes. | Specialist teams dominating equally rated strangers. |
+| Bad connection | Offer a mutual cancellation path when measured conditions deteriorate. [vote] | Players gaming cancellation or being penalized for a service failure. |
+## Keep the population together
+Offer practice while searching, direct invites, stable rooms and an immediate rematch. Cross-play can widen the pool if timing, input policy, versions and moderation are compatible. Before splitting modes, model arrivals by region and hour. Fornace describes a plan to rotate attention across underpopulated queues while leaving lobbies available. [fin]
+! Simulate quiet and peak traffic. Inspect median and 95th-percentile waits, opponent variety, latency, completion and rematch rates by cohort. Check calibration on held-out matches. Among predicted 60% favorites, roughly six in ten should win over a large sample.
+
+# Sustaining play | What a win rate hides | Balance and evidence
+> A roster can look even overall while individual matchups are miserable. A popular fighter can also be beloved, easy to start or unusually strong.
+## The 50% trap
+Imagine a specialist winning 70 of 100 games against one opponent and 30 of 100 against another. The headline is 50%. If the first opponent instead makes up 80% of encounters, the same matchup rates yield 62%. No move has changed.
+@rates
+Jaffe’s PlayStation All-Stars analysis separated pick patterns from performance. Kasumovic’s Melee study found player skill more predictive than character choice, with character effects still present. Of 49,141 recorded matches, only 3,673 supplied the character information used in the first model. Self-selection and missing data limit what can be inferred. [jaffe] [melee]
+## Build a matchup table you can trust
+Split by build, skill, character familiarity, pairing, side, stage and control method where samples allow. Count sets and distinct players alongside games. Keep mirrors separate. Mark sparse cells as uncertain. Repeated games between two friends give detailed clues about that pair and little independent population evidence.
+For larger samples, estimate player strength and character effects together, then check predictions on later matches. Use uncertainty intervals that account for repeat players or sets. Compare with footage, matchup specialists and beginners. Riot’s 47-53% band was an investigation trigger for one game. [live]
+! If complaints cluster around one move, measure success per opportunity, conversion reward, counter attempts and failure reasons. Teach the answer, swap sides and replay longer sets before deciding how much power to remove.
+
+# Sustaining play | Patch the interaction | Live balance
+> Define what must improve and what should survive. A patch that fixes a matchup by erasing a fighter’s identity has a second cost.
+Rivals of Aether increased Forsburn’s cape recovery from 14 to 16 frames while preserving its cancel window. The stated goal was to add risk in neutral while retaining punish potential. Compare that narrow change with Tekken 8’s system-wide response to offensive momentum. The appropriate scope depends on where the problem repeats. [cape] [heat]
+## From complaint to intervention
+| Report | Reproduce and distinguish | First change to test |
+| “I never get a turn.” | Is the sequence guaranteed, a timing trap, a resource loop or an unreadable gap? | Fix the loop, expose the gap or change one transition. |
+| “Everyone plays the same way.” | Compare openers, resource uses and end states across the cast. | Change the shared reward that outperforms every alternative. |
+| “This character is useless.” | Watch specialists, check matchup spread and measure missed opportunities. | Repair an unreliable signature tool or teach its use. |
+| “It only works offline.” | Compare cues and timing under delay, correction and frame spikes. | Fix the presentation or performance cause first. |
+## Protect what players learned
+Prioritize reproducible crashes, desyncs, unintended loops and inaccessible critical paths. For tuning, allow discovery time. Publish the observed interaction, intent, exact change and remaining counterplay. Announce replay incompatibility and competitive timing. Preserve an operational rollback plan for a faulty build.
+! Keep a regression pack of intended combos, punishes, movement tricks and accessibility cues. After a change, run it on both sides. Compare the targeted symptom and adjacent matchups on the new build. Record a condition for reverting the change.
+
+# Sustaining play | A game people can gather around | Events and spectators
+> A local organizer needs a dependable station. Friends need to find one another. A spectator needs to follow a reversal of fortune.
+Evo’s rules cover controller checks, double-blind selection, pauses and equipment problems. These are examples from one organizer. A venue build should make different rulesets easy to configure and verify. Riot’s downtime notice illustrates a separate trap, where offline use depended on a prior online login. [evo] [access]
+## Rehearse an event from cold boot
+**At the station.** Disconnect the internet. Check installation, sign-in, roster availability and saves. Display the build and active rules. Support independent button checks, accessible presets, side selection, hidden picks, stage controls, hold-to-pause and visible pause ownership. Test a disconnected controller and a quick reset between competitors.
+**In a room.** Offer direct invites, clear ready states, a visible queue, pass or rotate controls, spectators and graceful departure. Give players ways to mute, block and report, with a clear review process. Keep communication optional. Plan staffing and privacy before adding persistent chat or voice.
+**On a stream.** Reserve space for names, set score and broadcast overlays. Keep health, guard, timer, resources and active character visible. Let spectators join in progress and hide private messages. Provide an optional stream delay when live information could influence play. [spec] [net]
+## Help people find a second opponent
+Offer a set with the same rival, an invitation to a practice room and a way to follow a local group. Make it equally easy to leave without explanation. Ask tournament organizers and newer players separately where the process feels unwelcoming.
+A social hub is a recurring engineering cost. The Them’s Fightin’ Herds retrospective describes multiday stress tests with as many as 32 clients. [herd]
+! Have volunteers run a small bracket without the developers. Time the gap between playable games. Ask a first-time viewer who has the lead, who spent a resource and why the last exchange mattered.
+
+# Sustaining play | What a roster really costs | Production and business
+> Price a complete, supported character. The model and moves are only part of what ships.
+The 2013 Skullgirls campaign sought $150,000 for Squigly, including $20,000 for testing and $10,000 for certification alongside art, labor and campaign costs. Use this historical breakdown as a checklist. A different production needs its own measured estimate. [skull]
+## Count the intersections
+For n fighters, unordered one-on-one pairings including mirrors total n(n + 1) / 2. Eight fighters produce 36 pairings. Sixteen produce 136. A seventeenth adds 17. This assumes side symmetry and excludes stage, device, team and version variations. It measures combinations, not labor.
+**Time one complete slice.** Include concept, design, rig or sprite cleanup, animation, collision, reactions to throws, costumes, effects, sound, localization, AI, lessons, accessibility, platform checks, revisions and support. Track rework separately. Use a shared editor and a reproducible build before scaling.
+## Choose what players can try together
+Fantasy Strike opened direct friend challenges while retaining paid local and solo modes. A 2XKO update allowed access to locked characters in training and offline play. Trace each model through a friend invitation, tournament setup and the need to practice against a paid opponent. Keep purchases clear and competitive information available. [free] [access]
+Fornace reported sales peaks around releases and financial pressure after expanding staffing and outsourcing. Model quiet months against ongoing payroll, services, moderation, support, testing and platform costs. Reserve capacity for fixes before promising a release calendar. [fin]
+! Budget a conservative sales case. Divide fixed costs by net contribution per sale to estimate break-even units when that contribution is positive. Model ongoing services separately. Identify the first feature to cut without weakening the core match.
+
+# Workshop | A duel worth prototyping | Sample move set
+> Build the smallest match in which someone can bait a mistake and the other player can learn from it. Use the same fighter on both sides first.
+These are invented starting values for a 60-tick side-view test. Each player has 100 life. One unit is a standing body width. Measure reach from the near edge of the attacker’s body to the near edge of a standing target. First active tick is counted in startup. Advantages assume first active contact, equal hitstop and no cancels.
+| Action | Reach | First / active / recovery | Damage | Block / hit |
+| Jab | 0.8 | 4 / 2 / 8 | 4 | +1 / +4 |
+| Long poke | 1.6 | 8 / 3 / 15 | 8 | -5 / +2 |
+| Heavy | 1.2 | 12 / 3 / 21 | 16 | -10 / knockdown |
+| Anti-air | 0.65 plus upper arc | 6 / 5 / 18 | 10 | -12 / knockdown |
+| Throw | 0.55 | 5 / 2 / 24 | 12 | Bypasses guard / knockdown |
+## Make the numbers tell a story
+Set post-block separation for a close long poke to 0.7 and a tip poke to 1.7. A four-frame jab can punish the first and misses the second. Against habitual pokes, retreat just beyond 1.6, then step into recovery. Start with forward movement of 0.06 units per tick and retreat of 0.04. Measure how early the punish must be anticipated.
+Let guarding beat strikes. Allow jumping out of throws immediately, with a predictable landing and a vulnerable arc. Give the anti-air an upper region that loses to patient grounded play. Start with a fixed wide floor, visible boundaries, a short instant reset and a clock. Leave meter out of this isolation test.
+! Test the cases on the next page before adding another fighter. If the game’s central promise is a tag, parry or stamina decision, include the smallest version of that promise in this first build.
+
+# Workshop | Prove the rules in practice | Regression cases
+> One move should come with examples of when it wins, when it loses and why. Save both players’ inputs and the first tick that disagrees.
+## Work through the long poke
+The poke first becomes active on tick 8, stays active through 10 and recovers on 11-25. Its owner is free on 26. For -5 on block, the defender must be free on 21. If blocking on tick 8, that leaves 12 additional locked ticks, 9-20. Omit shared freeze in this count. A jab started on 21 hits on 24.
+| Case | Setup | Expected result under these rules |
+| Close punish | Block on 8, gap 0.7. Jab immediately on 21. | Contact on 24, before guard becomes legal on 26. |
+| Tip block | Same timing, gap 1.7. | Jab reaches only 0.8. The poke’s owner can recover. |
+| Late contact | Block on 10, same stun, close gap. | Defender free on 23. Jab reaches 26. The attacker can guard on 26. |
+| Walking punish | Poke misses at gap 1.65. Start walking on 11. | Eight ticks at 0.06 close to 1.17. A heavy started on 19 hits on 30, too late. |
+| Punish with reach | Same miss and gap. Walk for one tick from 11. | Gap becomes 1.59. An eight-frame poke started on 12 reaches on 19, in time. |
+## What the last two cases mean
+These are scripted tests with stationary recovery and no extended hurtbox. A person may need to anticipate the miss to meet the deadline. Change the miss distance, exposed limb or retreat speed and measure how often intended players succeed. The faster choice is useful here because it also reaches.
+! Mirror the cases, then repeat with a wall, delayed input and a save/restore between contact and recovery. Confirm that movement, stun, timing and damage match the original.
+
+# Workshop | Run a useful playtest | Research protocol
+> A short test can find a broken interaction. Estimating how common it is requires independent players, enough matches and a clear denominator.
+## A proposed 30-minute paired session
+| Time | Task | Evidence to keep |
+| 0-5 min | Set up controls and play blind. Avoid coaching. | First intentional action, confusion, helper interventions. |
+| 5-12 min | Play a short set. Ask each player to repeat an effective plan. | What both players thought was happening and the first adaptation. |
+| 12-18 min | Show one counter, swap sides, retry from different distances. | Opportunities, attempts, successful answers and false alarms. |
+| 18-26 min | Play another set without prompts. Change opponents if practical. | Transfer, diversity of answers and longest loss of control. |
+| 26-30 min | Replay a turning point and offer another match. | Explanation, intended next adjustment and voluntary rematch. |
+Recruit beginners, experienced competitors, solo players and people with different access needs. Match by experience for some sessions and mix for others. Balance the order of variants between pairs. Keep rules, hardware and stage fixed when comparing one change. Test again on a later day to separate learning from immediate recall.
+## What to log
+With consent, use session and set IDs, build, input layout, experience band, stage, fighters, side, time, positions, resources, action, outcome, next free tick and network conditions. Record disconnects and incomplete matches. Keep only the data needed. Pair numeric observations with the relevant clip and player explanation.
+! Ask “What did you expect there?” and “What would you try next?” before giving an explanation. A player who knows the answer but cannot execute it needs a different fix from one who never saw the threat.
+
+# Workshop | Decide what to build next | Milestones
+> Protect the quality of one match before expanding the menu. Move to the next stage when the relevant risk has been tested.
+| Stage | Smallest useful deliverable | Evidence to seek before expanding |
+| 1. Promise | One sentence about the desired duel. A mirrored kit with the signature decision. | Two players can show a tactic, a response and a change of plan. |
+| 2. Timing | Fixed simulation, input history, step, save, replay and early remote play. | Repeatable resolutions, measured latency and agreement under correction. |
+| 3. Contrast | A second style, a real stage, representative art and sound, accessible controls. | Either side can explain wins and losses. Threats survive motion and noise. |
+| 4. Learning | A small solo arc, one lesson, record and retry, rematch and invite. | A newcomer applies the answer unprompted. Solo players have a reason to return. |
+| 5. Scale | Costed roster plan, matchmaking trial, event build, support and moderation. | Quiet-hour tests, hardware stress, venue rehearsal and sustainable workload. |
+| 6. Release | Patch procedure, replay policy, service monitoring and player communication. | The team can reproduce a report, deliver a narrow fix and recover a bad release. |
+## A weekly decision record
+Write one hypothesis, the group affected, the smallest change, the outcome that would support it and the reason to revert. For example, lengthening a missed poke’s recovery should help beginners punish from mid-range. Preserve close-block timing and existing routes if those are intentional. Retest specialists who already punish it reliably.
+! The first milestone is a player saying what they will try next, then doing it. If they cannot, inspect the cue, available answer, execution cost and reward in that order. Add content when the exchange can carry it.
