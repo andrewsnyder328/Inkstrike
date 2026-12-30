@@ -1,0 +1,197 @@
+{
+  "bundled_actions": [
+    6,
+    6,
+    6,
+    7,
+    8,
+    8,
+    4,
+    7,
+    2,
+    7,
+    7,
+    7,
+    3,
+    7,
+    0,
+    6,
+    6,
+    7,
+    6,
+    5,
+    7,
+    6,
+    7,
+    2,
+    3
+  ],
+  "bundled_vs_cpu": {
+    "left": {
+      "draws": 0,
+      "losses": 5,
+      "matches": 100,
+      "mean_hp": 49.96,
+      "mean_hp_margin": 48.94,
+      "mean_rival_hp": 1.02,
+      "timeouts": 0,
+      "wins": 95
+    },
+    "right": {
+      "draws": 0,
+      "losses": 5,
+      "matches": 100,
+      "mean_hp": 49.96,
+      "mean_hp_margin": 48.94,
+      "mean_rival_hp": 1.02,
+      "timeouts": 0,
+      "wins": 95
+    },
+    "total": {
+      "draws": 0,
+      "losses": 10,
+      "matches": 200,
+      "mean_hp": 49.96,
+      "mean_hp_margin": 48.94,
+      "mean_rival_hp": 1.02,
+      "timeouts": 0,
+      "wins": 190
+    }
+  },
+  "candidate_actions": [
+    4,
+    2,
+    6,
+    6,
+    3,
+    4,
+    7,
+    6,
+    6,
+    3,
+    5,
+    7,
+    5,
+    6,
+    3,
+    5,
+    2,
+    6,
+    3,
+    3,
+    5,
+    1,
+    7,
+    3,
+    8
+  ],
+  "candidate_vs_bundled_default": {
+    "left": {
+      "hp": 88,
+      "outcome": "win",
+      "rival_hp": 0,
+      "ticks": 435,
+      "timeout": false
+    },
+    "right": {
+      "hp": 88,
+      "outcome": "win",
+      "rival_hp": 0,
+      "ticks": 435,
+      "timeout": false
+    }
+  },
+  "candidate_vs_bundled_varied": {
+    "left": {
+      "draws": 0,
+      "losses": 3,
+      "matches": 20,
+      "mean_hp": 44.5,
+      "mean_hp_margin": 38.7,
+      "mean_rival_hp": 5.8,
+      "outcomes_in_gap_order": "WWWWWWLWWWWWWWWWLLWW",
+      "timeouts": 0,
+      "wins": 17
+    },
+    "right": {
+      "draws": 0,
+      "losses": 3,
+      "matches": 20,
+      "mean_hp": 44.5,
+      "mean_hp_margin": 38.7,
+      "mean_rival_hp": 5.8,
+      "outcomes_in_gap_order": "WWWWWWLWWWWWWWWWLLWW",
+      "timeouts": 0,
+      "wins": 17
+    },
+    "total": {
+      "draws": 0,
+      "losses": 6,
+      "matches": 40,
+      "mean_hp": 44.5,
+      "mean_hp_margin": 38.7,
+      "mean_rival_hp": 5.8,
+      "timeouts": 0,
+      "wins": 34
+    }
+  },
+  "candidate_vs_cpu": {
+    "left": {
+      "draws": 0,
+      "losses": 4,
+      "matches": 100,
+      "mean_hp": 53.16,
+      "mean_hp_margin": 52.54,
+      "mean_rival_hp": 0.62,
+      "timeouts": 0,
+      "wins": 96
+    },
+    "right": {
+      "draws": 0,
+      "losses": 4,
+      "matches": 100,
+      "mean_hp": 53.16,
+      "mean_hp_margin": 52.54,
+      "mean_rival_hp": 0.62,
+      "timeouts": 0,
+      "wins": 96
+    },
+    "total": {
+      "draws": 0,
+      "losses": 8,
+      "matches": 200,
+      "mean_hp": 53.16,
+      "mean_hp_margin": 52.54,
+      "mean_rival_hp": 0.62,
+      "timeouts": 0,
+      "wins": 192
+    }
+  },
+  "centered_start_gaps": [
+    96,
+    112,
+    124,
+    136,
+    148,
+    164,
+    178,
+    192,
+    210,
+    240,
+    275,
+    310,
+    335,
+    350,
+    370,
+    400,
+    460,
+    510,
+    625,
+    840
+  ],
+  "cpu_seed_range_inclusive": [
+    500000,
+    500099
+  ],
+  "notes": "Results are from the first named player's view. Both seats use the same CPU seeds, so mirrored matches are paired. Policy duels are deterministic. Each gap is one scenario checked from both seats."
+}

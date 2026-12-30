@@ -1,0 +1,265 @@
+{
+  "schema": "stick-q-v1",
+  "repeat": 6,
+  "seed": 713,
+  "method": "population self-play",
+  "generations": 32,
+  "population": 32,
+  "episodes": 14336,
+  "selection_bouts": 2610,
+  "finalists": 30,
+  "leader": 29,
+  "actions": [
+    4,
+    2,
+    6,
+    6,
+    3,
+    4,
+    7,
+    6,
+    6,
+    3,
+    5,
+    7,
+    5,
+    6,
+    3,
+    5,
+    2,
+    6,
+    3,
+    3,
+    5,
+    1,
+    7,
+    3,
+    8
+  ],
+  "training_log": [
+    {
+      "generation": 1,
+      "training_bouts": 448,
+      "stalled": 18,
+      "top_score": 1.46571428571429,
+      "champion": 0
+    },
+    {
+      "generation": 2,
+      "training_bouts": 896,
+      "stalled": 0,
+      "top_score": 0.812857142857143,
+      "champion": 1
+    },
+    {
+      "generation": 3,
+      "training_bouts": 1344,
+      "stalled": 6,
+      "top_score": 1.43714285714286,
+      "champion": 2
+    },
+    {
+      "generation": 4,
+      "training_bouts": 1792,
+      "stalled": 1,
+      "top_score": 1.59571428571429,
+      "champion": 3
+    },
+    {
+      "generation": 5,
+      "training_bouts": 2240,
+      "stalled": 0,
+      "top_score": 1.19428571428571,
+      "champion": 4
+    },
+    {
+      "generation": 6,
+      "training_bouts": 2688,
+      "stalled": 3,
+      "top_score": 0.981428571428571,
+      "champion": 5
+    },
+    {
+      "generation": 7,
+      "training_bouts": 3136,
+      "stalled": 1,
+      "top_score": 1.11,
+      "champion": 6
+    },
+    {
+      "generation": 8,
+      "training_bouts": 3584,
+      "stalled": 0,
+      "top_score": 0.982857142857143,
+      "champion": 5
+    },
+    {
+      "generation": 9,
+      "training_bouts": 4032,
+      "stalled": 3,
+      "top_score": 0.92,
+      "champion": 7
+    },
+    {
+      "generation": 10,
+      "training_bouts": 4480,
+      "stalled": 0,
+      "top_score": 1.36142857142857,
+      "champion": 7
+    },
+    {
+      "generation": 11,
+      "training_bouts": 4928,
+      "stalled": 0,
+      "top_score": 1.20428571428571,
+      "champion": 8
+    },
+    {
+      "generation": 12,
+      "training_bouts": 5376,
+      "stalled": 4,
+      "top_score": 1.37285714285714,
+      "champion": 9
+    },
+    {
+      "generation": 13,
+      "training_bouts": 5824,
+      "stalled": 2,
+      "top_score": 1.10571428571429,
+      "champion": 10
+    },
+    {
+      "generation": 14,
+      "training_bouts": 6272,
+      "stalled": 3,
+      "top_score": 1.01,
+      "champion": 11
+    },
+    {
+      "generation": 15,
+      "training_bouts": 6720,
+      "stalled": 5,
+      "top_score": 1.05428571428571,
+      "champion": 12
+    },
+    {
+      "generation": 16,
+      "training_bouts": 7168,
+      "stalled": 10,
+      "top_score": 1.39714285714286,
+      "champion": 13
+    },
+    {
+      "generation": 17,
+      "training_bouts": 7616,
+      "stalled": 26,
+      "top_score": 1.03571428571429,
+      "champion": 14
+    },
+    {
+      "generation": 18,
+      "training_bouts": 8064,
+      "stalled": 49,
+      "top_score": 0.814285714285714,
+      "champion": 15
+    },
+    {
+      "generation": 19,
+      "training_bouts": 8512,
+      "stalled": 16,
+      "top_score": 1.46285714285714,
+      "champion": 16
+    },
+    {
+      "generation": 20,
+      "training_bouts": 8960,
+      "stalled": 2,
+      "top_score": 1.26714285714286,
+      "champion": 17
+    },
+    {
+      "generation": 21,
+      "training_bouts": 9408,
+      "stalled": 8,
+      "top_score": 1.46714285714286,
+      "champion": 18
+    },
+    {
+      "generation": 22,
+      "training_bouts": 9856,
+      "stalled": 9,
+      "top_score": 1.14142857142857,
+      "champion": 19
+    },
+    {
+      "generation": 23,
+      "training_bouts": 10304,
+      "stalled": 7,
+      "top_score": 1.20714285714286,
+      "champion": 20
+    },
+    {
+      "generation": 24,
+      "training_bouts": 10752,
+      "stalled": 12,
+      "top_score": 1.31142857142857,
+      "champion": 21
+    },
+    {
+      "generation": 25,
+      "training_bouts": 11200,
+      "stalled": 23,
+      "top_score": 1.22714285714286,
+      "champion": 22
+    },
+    {
+      "generation": 26,
+      "training_bouts": 11648,
+      "stalled": 1,
+      "top_score": 1.19142857142857,
+      "champion": 23
+    },
+    {
+      "generation": 27,
+      "training_bouts": 12096,
+      "stalled": 11,
+      "top_score": 1.13571428571429,
+      "champion": 24
+    },
+    {
+      "generation": 28,
+      "training_bouts": 12544,
+      "stalled": 14,
+      "top_score": 0.925714285714286,
+      "champion": 25
+    },
+    {
+      "generation": 29,
+      "training_bouts": 12992,
+      "stalled": 6,
+      "top_score": 1.17571428571429,
+      "champion": 26
+    },
+    {
+      "generation": 30,
+      "training_bouts": 13440,
+      "stalled": 18,
+      "top_score": 0.888571428571429,
+      "champion": 27
+    },
+    {
+      "generation": 31,
+      "training_bouts": 13888,
+      "stalled": 8,
+      "top_score": 1.35857142857143,
+      "champion": 28
+    },
+    {
+      "generation": 32,
+      "training_bouts": 14336,
+      "stalled": 16,
+      "top_score": 0.868571428571429,
+      "champion": 29
+    }
+  ]
+}

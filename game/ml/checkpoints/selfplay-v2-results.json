@@ -1,0 +1,514 @@
+{
+  "baseline_actions": [
+    6,
+    6,
+    6,
+    7,
+    8,
+    8,
+    4,
+    7,
+    2,
+    7,
+    7,
+    7,
+    3,
+    7,
+    0,
+    6,
+    6,
+    7,
+    6,
+    5,
+    7,
+    6,
+    7,
+    2,
+    3
+  ],
+  "baseline_vs_cpu": {
+    "left": {
+      "draws": 1,
+      "losses": 6,
+      "matches": 100,
+      "mean_hp": 52.78,
+      "mean_hp_margin": 51.94,
+      "mean_rival_hp": 0.84,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 86,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 93
+    },
+    "right": {
+      "draws": 1,
+      "losses": 6,
+      "matches": 100,
+      "mean_hp": 52.98,
+      "mean_hp_margin": 52.14,
+      "mean_rival_hp": 0.84,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 86,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 93
+    },
+    "total": {
+      "draws": 2,
+      "losses": 12,
+      "matches": 200,
+      "mean_hp": 52.88,
+      "mean_hp_margin": 52.04,
+      "mean_rival_hp": 0.84,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 172,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 186
+    }
+  },
+  "candidate_actions": [
+    5,
+    5,
+    1,
+    8,
+    3,
+    3,
+    7,
+    7,
+    7,
+    6,
+    1,
+    1,
+    9,
+    1,
+    1,
+    1,
+    8,
+    8,
+    4,
+    4,
+    4,
+    5,
+    8,
+    1,
+    5,
+    5,
+    1,
+    1,
+    8,
+    3,
+    6,
+    11,
+    2,
+    6,
+    3,
+    8,
+    5,
+    3,
+    6,
+    6,
+    8,
+    8,
+    6,
+    6,
+    6,
+    0,
+    6
+  ],
+  "candidate_vs_advance": {
+    "left": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 55,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "right": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 55,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "total": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 110,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 20
+    }
+  },
+  "candidate_vs_baseline_default": {
+    "left": {
+      "hp": 100,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 1,
+        "jab_kicks": 6,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcome": "win",
+      "rival_hp": 0,
+      "ticks": 494,
+      "timeout": false
+    },
+    "right": {
+      "hp": 100,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 1,
+        "jab_kicks": 6,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcome": "win",
+      "rival_hp": 0,
+      "ticks": 494,
+      "timeout": false
+    }
+  },
+  "candidate_vs_baseline_varied": {
+    "left": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "mean_hp": 86.1,
+      "mean_hp_margin": 86.1,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 28,
+        "jab_kicks": 100,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWWWWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 20
+    },
+    "right": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "mean_hp": 86.1,
+      "mean_hp_margin": 86.1,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 28,
+        "jab_kicks": 100,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWWWWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 20
+    },
+    "total": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 40,
+      "mean_hp": 86.1,
+      "mean_hp_margin": 86.1,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 56,
+        "jab_kicks": 200,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 40
+    }
+  },
+  "candidate_vs_cpu": {
+    "left": {
+      "draws": 0,
+      "losses": 2,
+      "matches": 100,
+      "mean_hp": 71.82,
+      "mean_hp_margin": 71.52,
+      "mean_rival_hp": 0.3,
+      "mechanics": {
+        "back_jumps": 1,
+        "counters": 98,
+        "jab_kicks": 300,
+        "neutral_jumps": 0,
+        "perfect_guards": 28,
+        "side_switches": 0,
+        "throws": 66
+      },
+      "timeouts": 0,
+      "wins": 98
+    },
+    "right": {
+      "draws": 0,
+      "losses": 2,
+      "matches": 100,
+      "mean_hp": 70.9,
+      "mean_hp_margin": 70.6,
+      "mean_rival_hp": 0.3,
+      "mechanics": {
+        "back_jumps": 1,
+        "counters": 98,
+        "jab_kicks": 301,
+        "neutral_jumps": 0,
+        "perfect_guards": 29,
+        "side_switches": 0,
+        "throws": 66
+      },
+      "timeouts": 0,
+      "wins": 98
+    },
+    "total": {
+      "draws": 0,
+      "losses": 4,
+      "matches": 200,
+      "mean_hp": 71.36,
+      "mean_hp_margin": 71.06,
+      "mean_rival_hp": 0.3,
+      "mechanics": {
+        "back_jumps": 2,
+        "counters": 196,
+        "jab_kicks": 601,
+        "neutral_jumps": 0,
+        "perfect_guards": 57,
+        "side_switches": 0,
+        "throws": 132
+      },
+      "timeouts": 0,
+      "wins": 196
+    }
+  },
+  "candidate_vs_guard": {
+    "left": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 100
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "right": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 100
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "total": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 200
+      },
+      "timeouts": 0,
+      "wins": 20
+    }
+  },
+  "candidate_vs_jump": {
+    "left": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "right": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 10,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "outcomes_in_gap_order": "WWWWWWWWWW",
+      "timeouts": 0,
+      "wins": 10
+    },
+    "total": {
+      "draws": 0,
+      "losses": 0,
+      "matches": 20,
+      "mean_hp": 100.0,
+      "mean_hp_margin": 100.0,
+      "mean_rival_hp": 0.0,
+      "mechanics": {
+        "back_jumps": 0,
+        "counters": 0,
+        "jab_kicks": 0,
+        "neutral_jumps": 0,
+        "perfect_guards": 0,
+        "side_switches": 0,
+        "throws": 0
+      },
+      "timeouts": 0,
+      "wins": 20
+    }
+  },
+  "centered_start_gaps": [
+    96,
+    112,
+    124,
+    136,
+    148,
+    164,
+    178,
+    192,
+    210,
+    240,
+    275,
+    310,
+    335,
+    350,
+    370,
+    400,
+    460,
+    510,
+    625,
+    840
+  ],
+  "comparison_file": "cpu-v1.json",
+  "cpu_seed_range_inclusive": [
+    500000,
+    500099
+  ],
+  "notes": "Results are from the first named player's view. Both seats use the same CPU seeds, so mirrored matches are paired. Policy duels are deterministic. Each gap is one scenario checked from both seats.",
+  "probe_gaps": [
+    91,
+    104,
+    105,
+    130,
+    175,
+    194,
+    340,
+    430,
+    610,
+    840
+  ]
+}
