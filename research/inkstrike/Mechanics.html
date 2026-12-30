@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inkstrike · Give every move an answer</title>
+<style>
+:root{--paper:#f6f3eb;--ink:#181b1e;--rust:#b82e17;--cyan:#006d78;--line:#c7c6bf;--muted:#515b5d;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Segoe UI",Arial,sans-serif}
+main{max-width:990px;margin:auto;padding:0 34px 50px}
+a{color:var(--cyan);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--rust)}
+:focus-visible{outline:3px solid #268492;outline-offset:4px}
+.eyebrow,nav,figcaption,button,summary,.tag,dt{font:700 .8rem/1.4 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+nav,footer,.row,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:3px solid;padding:22px 0 17px}
+nav a{margin-left:16px;color:var(--ink);text-decoration:none}
+nav a:first-child{margin:0}
+.brand i{display:inline-block;background:#ed422d;height:14px;width:10px;transform:skew(-22deg);box-shadow:14px 0 #ed422d;margin:0 24px 0 4px;vertical-align:-2px}
+header{padding:36px 0 23px}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.06;letter-spacing:-.042em}
+h1{font:900 clamp(45px,6.4vw,74px)/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.059em}
+h1 em{color:var(--rust);font-style:normal}
+h2{font-size:clamp(31px,4vw,45px);margin:.26em 0 .42em}
+h3{font-size:1.32em;margin:1.14em 0 .38em;letter-spacing:-.025em}
+p{margin:.64em 0}
+.deck{font:1.28em/1.43 Georgia,serif;max-width:75ch;margin-top:18px}
+section{border-top:2px solid var(--ink);padding:32px 0 36px}
+section:first-of-type{padding-top:0;border:0}
+.eyebrow{color:var(--rust)}
+small,.small,figcaption{font-size:.88rem;color:var(--muted);line-height:1.5}
+strong,b,th{font-weight:700}
+figure{margin:0 0 24px;break-inside:avoid}
+.lab{background:#fffcf5;border:1px solid var(--line)}
+.lab .top{padding:12px 24px;background:var(--ink);color:white}
+.lab .top span+span{color:#81dbe0}
+.lab svg{width:100%;display:block;max-height:250px}
+.lab .controls{padding:0 25px 19px}
+button{background:transparent;padding:8px 12px;border:1px solid #858984;cursor:pointer;color:var(--ink)}
+button[aria-pressed=true],button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.buttons{display:flex;gap:5px}
+label{font-size:1.04rem;font-weight:600}output{font:800 1.35rem var(--mono);color:var(--rust)}
+input{accent-color:var(--rust);cursor:pointer;width:100%;margin:13px 0;height:18px}
+.verdict{font-weight:700;font-size:1.24rem;letter-spacing:-.02em;color:var(--cyan)}
+.lab figcaption{padding:15px 25px 17px;border-top:1px solid var(--line);background:#e4eeea;font:inherit;letter-spacing:0;text-transform:none;color:var(--ink)}
+.lab figcaption p{margin:3px 0;font-size:.95em}
+table{width:100%;border-collapse:collapse;font-size:.94em;margin:17px 0 9px;text-align:left;font-variant-numeric:tabular-nums}
+tr,aside,details{break-inside:avoid}
+td,th{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+th{font-size:.9em;color:var(--muted);border-color:var(--ink)}
+td:first-child{font-weight:650}
+td:last-child,th:last-child{padding-right:0}
+aside{border-left:4px solid var(--rust);padding:8px 20px;background:#efe6dc;margin:21px 0 15px}
+aside.cool{background:#e0eeea;border-color:var(--cyan)}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.half h3{margin-top:.75em}
+.timing{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;text-align:center;color:white;font:600 1rem var(--mono);margin:20px 0 0}
+.timing span{padding:13px 0;background:#565d5d}
+.timing .hit{background:var(--cyan)}
+.timing .guard{background:var(--rust)}
+.timing .desc{grid-column:span 4;font-size:.87rem;line-height:1.15;padding:7px 0}
+.timing .edge{font-size:.78rem;padding:7px 0}
+code,kbd,pre{font:600 .9em var(--mono)}
+kbd{background:#fffdf7;border:1px solid var(--line);border-bottom:2px solid;padding:0 4px;border-radius:3px}
+dl{margin:18px 0 0}
+dt{color:var(--cyan);margin-top:19px}
+dd{margin:5px 0}
+ol{padding:0 0 0 24px}li{padding-left:6px;margin:.7em 0}
+li::marker{font-weight:700;color:var(--rust)}
+.method{background:#eae8e1;padding:20px 24px;font-size:.91em}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fcfbf8;padding:13px;line-height:1.45}
+footer{border-top:2px solid var(--ink);margin-top:30px;padding-top:18px;font-size:.87rem}
+@media(max-width:680px){
+main{padding:0 16px 32px}body{font-size:16px}nav{font-size:.75rem}header{padding-top:24px}
+nav a{margin-left:9px}nav div{display:flex;justify-content:space-between;width:100%}
+.lab .top,.lab figcaption,.lab .controls{padding-left:13px;padding-right:13px}.top{font-size:.7rem}
+.lab .controls{padding-top:6px}button{padding:8px 9px;font-size:.71rem}
+.half{display:block}td,th{font-size:.83rem;padding:9px 5px 9px 0}
+table{overflow-wrap:anywhere}.timing .edge{font-size:.65rem}.timing .desc{font-size:.74rem}
+section{padding:25px 0}.timing{gap:2px}.method{padding:14px}.deck{font-size:1.18em}
+}
+@media print{
+@page{size:letter;margin:.6in}
+:root{--paper:white}
+body{font-size:10.5pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{padding:0}nav{padding:0 0 10px}nav div,.controls,footer{display:none}
+header{padding:21px 0 12px}.lab svg{max-height:145px}.lab figcaption{padding:8px 15px}
+section{padding:16px 0}h1{font-size:36pt}h2{font-size:24pt}h3,dt{break-after:avoid}
+p{orphans:3;widows:3}small,.small{font-size:9pt}a{color:var(--cyan)}
+td,th{padding:5px 8px 5px 0}section.new{break-before:page;border:0;padding-top:0}
+.method{padding:10px 15px}details>summary{display:none}details>*:not(summary){display:block}
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Chapters"><span class="brand"><i></i>Inkstrike &nbsp; / &nbsp; Combat study</span>
+<div><a href="#space">Spacing</a><a href="#guard">Defense</a><a href="#choice">Combos</a><a href="#model">AI</a><a href="#plan">Tests</a></div></nav>
+<header><p class="eyebrow">Original prototype · Archived study &nbsp; / &nbsp; <a href="../../README.md">Current controls</a></p>
+<h1>Give every move <em>an answer.</em></h1>
+<p class="deck">Keep Kai’s three strikes. Let players block the uppercut and throw an opponent who keeps guarding. After a jab lands, offer a choice between extra damage and a way out of the corner.</p>
+</header>
+<section id="space">
+<figure class="lab" aria-label="Explore the result of a blocked kick">
+<div class="row tag top"><span>01 &nbsp; / &nbsp; Can you punish a kick?</span><span>Godot · measured</span></div>
+<svg viewBox="0 0 610 220" role="img" aria-labelledby="diagram">
+<title id="diagram">Kai in red is about to kick. Kai in blue is guarding. Change their starting gap or put the defender at the wall.</title>
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line y2="8" stroke="#84867e" stroke-width="3"/></pattern>
+<pattern id="floor" width="22" height="6" patternUnits="userSpaceOnUse"><path d="M1 0V6" stroke="#b3b2a9"/></pattern>
+</defs>
+<g fill="#e9e6de"><path d="M0 178v-42h38v-19h27v26h66v-49h14v-8h14v8h9v59h46v25zm390 0v-46h56v-19h30v22h52v-27h16v-7h36v49h30v28z"/></g>
+<path d="M0 178H610" stroke="#1a1c20" stroke-width="2"/>
+<path d="M0 180h610v6H0z" fill="url(#floor)"/>
+<g fill="#181b1e" stroke="#181b1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<g id="a" transform="translate(210 178)">
+<path d="M-7-70L-24-36 -51-5h12 M-7-70L26-48 35-5h11 M-7-70Q-4-96 11-118" fill="none"/>
+<path d="M8-111L-14-87 14-102 M8-111L36-91 46-118" fill="none" stroke-width="9"/>
+<circle cx="17" cy="-138" r="17" stroke="none"/>
+<path d="M15-120Q-28-114-56-127Q-81-138-123-110L-92-119L-96-114Q-73-126-51-116Q-9-102 15-111Z" fill="#ed3921" stroke="none"/>
+</g>
+<g id="b" transform="translate(400 178) scale(-1 1)">
+<path d="M-5-77L-26-39 -52-5h12 M-5-77L29-49 39-5h11 M-5-77Q-4-102 7-122" fill="none"/>
+<path d="M5-113L25-101 29-140 M5-113L44-110 43-146" fill="none" stroke-width="9"/>
+<circle cx="9" cy="-143" r="17" stroke="none"/>
+<path d="M13-122Q-15-113-39-127Q-66-143-93-126L-85-126L-91-121Q-62-132-43-117Q-13-101 13-113Z" fill="#00a9b8" stroke="none"/>
+</g>
+</g>
+<g id="wall" transform="translate(456 0)" visibility="hidden"><path d="M0 16h135v161H0Z" fill="url(#hatch)"/><path d="M0 16V178" stroke="#181b1e" stroke-width="3"/></g>
+<g stroke="#181b1e" stroke-width="1.5"><path id="rule" d="M210 198v12m0-6H400m0-6v12"/></g>
+<rect x="283" y="191" width="44" height="26" fill="#fffcf5"/>
+<text x="305" y="210" font-family="Consolas,monospace" font-size="18" font-weight="bold" text-anchor="middle" id="units">190</text>
+</svg>
+<div class="controls">
+<div class="row">
+<label for="range">Starting gap &nbsp; <output for="range" id="value">190</output></label>
+<div class="buttons" role="group" aria-label="Defender position">
+<button id="mid" aria-pressed="true">Midscreen</button><button id="corner" aria-pressed="false">At the wall</button>
+</div></div>
+<input type="range" min="91" max="210" step="1" value="190" id="range" aria-label="Starting gap in game units">
+<div class="row">
+<div class="buttons" role="group" aria-label="Preset distances">
+<button data-gap="100">Close · 100</button><button data-gap="150">Mid · 150</button><button data-gap="190" aria-pressed="true">Tip · 190</button>
+</div>
+<span class="small">Try 190, then switch to the wall.</span>
+</div>
+</div>
+<figcaption aria-live="polite"><div class="verdict" id="verdict">Neither jab nor kick can punish.</div>
+<p id="why">Guard gives blue a ten-tick head start. Pushback puts red out of reach of both immediate replies.</p></figcaption>
+</figure>
+<h2>The kick already has depth.</h2>
+<p>A <strong>punish</strong> is a hit that lands before the opponent can defend. Red kicks once and holds guard. Blue blocks and answers on the first possible tick. The same ten-tick advantage gives blue different options depending on where the fighters started.</p>
+<table>
+<thead><tr><th>Starting gap</th><th>Blue at midscreen</th><th>Blue against the wall</th></tr></thead>
+<tbody>
+<tr><td>91–116</td><td>Jab or kick</td><td>Jab or kick</td></tr>
+<tr><td>117–130</td><td>Kick only</td><td>Jab or kick</td></tr>
+<tr><td>131–179</td><td>Kick only</td><td>Kick only</td></tr>
+<tr><td>180–193</td><td>Neither reaches</td><td>Kick only</td></tr>
+<tr><td>194–210</td><td>First kick misses</td><td>First kick misses</td></tr>
+</tbody></table>
+<p class="small">Starting distances are whole game units between fighter origins. Each test starts stationary. Wall trials place blue at the right boundary. The drawing shows starting positions. Ranges come from simulation, including forward travel and recoil.</p>
+<p><a href="https://hifight.github.io/footsies/">HiFight’s FOOTSIES</a> uses one attack button and drills for hitting a missed attack and following up a hit. Inkstrike could teach this with a replayable kick in Practice. Start the defender at 100, 150 or 190. Ask them to find the fastest reply, then move the drill to the wall.</p>
+</section>
+<section class="new" id="guard">
+<div class="eyebrow">02 &nbsp; / &nbsp; Defense &nbsp; · &nbsp; First change</div>
+<h2>Give the defender a turn.</h2>
+<p>The uppercut covers almost as much ground as a kick, catches high jumps, launches on hit and ignores guard. These jobs collide when a fighter gets up against the wall. The attacker can time the next uppercut to land on the first tick the defender can act.</p>
+<table>
+<thead><tr><th>Strike</th><th>First active tick</th><th>Farthest contact</th><th>Damage</th><th>Attacker after guard</th></tr></thead>
+<tbody>
+<tr><td>J · Jab</td><td>5</td><td>130</td><td>6</td><td>4 ticks behind</td></tr>
+<tr><td>K · Kick</td><td>10</td><td>193</td><td>12</td><td>10 ticks behind</td></tr>
+<tr><td>L · Uppercut</td><td>16</td><td>175</td><td>18</td><td>Goes through</td></tr>
+</tbody></table>
+<p class="small">Measured against a stationary target. Recovery differences use a starting gap of 100. At gaps 171–175 the uppercut needs its second active tick to reach. One tick is 1/60 of a second.</p>
+<aside>
+<p><strong>Reproduced at both walls, in both player slots.</strong> Start 91 units apart, let the first uppercut land, then try each of the nine legal commands. The defender’s first chance to act is tick 72. All nine lose immediately. Repeating the timing takes a full health bar in 296 ticks, about 4.93 seconds.</p>
+<p class="small">Uppercut inputs on 1, 57, 113, 169, 225 and 281 produce hits on 16, 72, 128, 184, 240 and 296. The initial hit is a condition of the test. Holding L alone misses the forced timing.</p>
+</aside>
+<h3>Keep the launch. Let guard work.</h3>
+<p><strong>Tested in memory.</strong> With only the uppercut’s block rule changed, holding guard after the first hit stopped the next one on tick 72. The defender finished the sequence at 82 health. At midscreen a blocked uppercut gave the defender 14–15 ticks and an immediate kick punished across the full tested contact range. A missed read now has a cost.</p>
+<p>That change alone would let a patient player guard every strike. <a href="https://virtua-fighter.com/revo/en/guide/">Sega’s Virtua Fighter guide</a> gives a compact solution. Guard stops strikes, throws open guard, and a quick strike checks a throw. <a href="https://www.snk-corp.co.jp/webmanual/samuraispirits/eng/howtoplay2.php">Samurai Shodown</a> also reserves an unblockable guard break for close contact.</p>
+<h3>Prototype one close throw alongside the fix.</h3>
+<p><strong>Proposed starting values.</strong> A grounded shoulder toss reaches 104 units on tick 7, deals 10 damage and has no forward travel. Give it one active tick and 20 ticks of recovery on a miss. Put it on one remappable action. Make the reach obvious with an open hand, a planted foot and a quick hip turn.</p>
+<div class="half">
+<div><h3>What beats it?</h3>
+<p>A jab begun at the same time hits on tick 5. Jumping escapes immediately. Midscreen, four ticks of walking away from point-blank range clear the grab. If a strike and grab connect together, the strike wins. Two simultaneous throws separate the fighters.</p></div>
+<div><h3>What prevents a loop?</h3>
+<p>Exclude airborne, stunned, fallen and rising targets. Protect the first five actionable ticks after rising from throws. End both fighters standing about 150 units apart, able to move together. At a wall, move the thrower back to create space.</p></div>
+</div>
+<p><strong>Play it out.</strong> Blue blocks two jabs. Red walks in for a throw. Blue jabs early and wins. Next time Red stops short, lets the jab miss, then kicks the recovery. Three familiar inputs now tell a story across exchanges.</p>
+</section>
+<section class="new" id="choice">
+<div class="eyebrow">03 &nbsp; / &nbsp; Expression &nbsp; · &nbsp; Second change</div>
+<h2>One jab, two endings.</h2>
+<p>Put Kai against the wall. A jab connects. If the opponent has 18 health left, finish with a kick. If they have 80, slip past their shoulder and put <em>them</em> against the wall. That is a reason to watch both health and position during the same exchange.</p>
+<div class="half">
+<div><h3><kbd>J</kbd> → <kbd>K</kbd> &nbsp; Deal damage</h3>
+<p><strong>Existing · 18 total.</strong> The planted side kick sends the opponent away. Pick it to finish a round or keep the other fighter near the wall. Preserve its long leg extension and strong impact pause.</p></div>
+<div><h3><kbd>J</kbd> → <kbd>Dash</kbd> &nbsp; Take the corner</h3>
+<p><strong>Proposed · 6 total.</strong> Cancel the jab’s recovery, duck under the opponent’s arm and swap sides. Plant, dip, pass, then turn. Let the scarf trail through the old facing direction. Both fighters recover together with room to jab.</p></div>
+</div>
+<p>Only a landed grounded jab unlocks the pass. Allow the bodies to cross during this animation alone. Settle the fighters at a legal gap, restore facing before the next input and end the sequence there. A blocked jab must never turn into a delayed dash from the same buffered tap.</p>
+<p><a href="https://www.snk-corp.co.jp/webmanual/kofxv/en/howtoplay2.php">The King of Fighters XV’s Rush</a> lets a final button choose the ending. In <a href="https://www.arcsystemworks.jp/guiltygear/db/en/volume2.php">Guilty Gear Strive’s beta retrospective, Q2 and Q6</a>, the team describes a dominant combo route and the value of keeping a corner. Here the win condition for each ending is visibly different. If players always take damage, try a small shoulder hit on the pass before lengthening either combo.</p>
+<h3>How much time does a player have?</h3>
+<p>In the simulator, jab starts on tick 1 and lands on 5. Blue then holds guard. We tried one kick input on each tick below at every whole starting distance from 91 to 130. Each column is a separate attempt.</p>
+<figure>
+<div class="timing" aria-label="Kick input at tick 10 is early, ticks 11 through 14 combo, ticks 15 through 18 get blocked and tick 19 is too late to cancel.">
+<span>10</span><span class="hit">11</span><span class="hit">12</span><span class="hit">13</span><span class="hit">14</span><span class="guard">15</span><span class="guard">16</span><span class="guard">17</span><span class="guard">18</span><span>19</span>
+<span class="edge">Early</span><span class="desc hit">Two hits · 18 damage</span><span class="desc guard">Kick blocked · 6 damage</span><span class="edge">Late</span>
+</div>
+<p class="small">The jab can transition directly to kick on eight ticks. Only the first four beat guard. This measures commands delivered to combat. The keyboard and controller also buffer taps for seven unfrozen ticks and repeat held attacks.</p>
+</figure>
+<aside class="cool"><p><strong>Teach the difference.</strong> Give Practice a dummy that guards after one hit, then a random guard option. On a hit, show a sharp ink burst and a short sound. On block, use a tight forearm pose and a dry clack. Show <b>2 HIT</b> or <b>BLOCKED</b> in the drill. Players should be able to tell why a follow-up failed.</p></aside>
+<p>The last guaranteed kick begins only nine ticks (150 ms) after impact, including the pause on contact. Treat this as a choice players may plan ahead. To test a genuine reaction, randomize hit or block and measure correct choices. If recognition is too hard, try a longer shared pause on jab contact and keep accepting buffered inputs during it. Adding general stun can accidentally enable repeated jabs.</p>
+</section>
+<section class="new" id="options">
+<div class="eyebrow">04 &nbsp; / &nbsp; Other mechanics &nbsp; · &nbsp; When to add them</div>
+<h2>What would earn another input?</h2>
+<p>Each addition should solve a problem players can name. Introduce one change at a time after the new guard rules and jab endings have been tested. Keep the mirror match, readable silhouettes and short rounds.</p>
+<dl>
+<dt>Try next &nbsp; / &nbsp; Neutral jump and missed attacks</dt>
+<dd>Kai always jumps forward. Try a straight jump that dodges a predicted throw without crossing sides. Keep the forward jump available, commit to direction at takeoff and test a few vulnerable landing ticks only after an air kick. <a href="https://www.fantasystrike.com/basics">Fantasy Strike</a> separates three jump arcs and distinguishes empty landings from attacking ones. Preserve the current jump binding for returning players or make the change explicit.</dd>
+<dt>If players keep kicking from safety &nbsp; / &nbsp; Recovery on a miss</dt>
+<dd>First teach players to step outside kick range and strike while the opponent recovers. Today contact uses distance to the fighter’s origin, so the foot itself cannot be struck separately. Try a short-lived vulnerable shin during retraction, or add three recovery ticks only when K misses. Test these separately. <a href="https://rivalsofaether.com/patch-1-4-17-notes/">Rivals of Aether’s Wrastor adjustment</a> made a missed move riskier while preserving its successful follow-up.</dd>
+<dt>If constant jabbing wins &nbsp; / &nbsp; Counter hits and deliberate gaps</dt>
+<dd>Delay a second strike to catch an opponent starting their own. Label the interruption in Practice first. <a href="https://www.snk-corp.co.jp/webmanual/kofxv/en/howtoplay2.php">KOF XV</a> gives certain counter hits extra follow-ups. Test a small damage bonus only on a clean interruption, excluding trades. Check whether the fastest jab benefits most and makes the original problem worse.</dd>
+<dt>If pressure still feels one-sided &nbsp; / &nbsp; Timed defense</dt>
+<dd><a href="https://www.snk-corp.co.jp/webmanual/samuraispirits/eng/howtoplay2.php">Samurai Shodown’s Just Defense</a> can lead to Stance Break. Try a fresh guard press that pushes the attacker back slightly, so a cornered defender can breathe. Keep held guard reliable. Skip the timing bonus if it makes deliberate spacing irrelevant or the bot blocks perfectly.</dd>
+<dt>If reading intent gets too easy &nbsp; / &nbsp; Feint</dt>
+<dd><a href="https://www.snk-corp.co.jp/webmanual/fatalfury-cotw/battle/?lang=en-US">Fatal Fury’s Brake</a> can interrupt a move to upset a block attempt. Test a single early uppercut fake that returns to stance with some recovery. Give the real launch and the fake visibly different exits. If the fake safely covers every response, remove it.</dd>
+<dt>Alternative to a throw &nbsp; / &nbsp; Guard wear or high and low attacks</dt>
+<dd>The original <a href="https://hifight.github.io/footsies/">FOOTSIES</a> allows three safe blocks before guard breaks. <a href="https://www.snk-corp.co.jp/webmanual/samuraispirits/eng/howtoplay2.php">Samurai Shodown</a> asks players to choose a guard height. Guard wear can preserve the button count, but rewards repeated safe pokes. Guard heights require distinguishable crouches, lows and overheads, plus a new role for Down. Try one alternative only if close throws feel wrong.</dd>
+<dt>Defer &nbsp; / &nbsp; Meter, launch combos and emergency escapes</dt>
+<dd><a href="https://blog.playstation.com/2022/06/02/street-fighter-6-aims-to-redefine-the-fighting-genre-in-2023/">Street Fighter 6’s Drive Gauge</a> funds five offensive and defensive techniques. Wait until Kai has two things worth trading against each other. If air follow-ups become a goal, begin with one hit before landing. <a href="https://2xko.riotgames.com/en-us/news/game-updates/whats-new-in-alpha-lab-2/">Riot’s Alpha Lab 2 notes</a> explain the tension between limiting combos, preserving exciting endings and giving control back.</dd>
+</dl>
+</section>
+<section class="new" id="model">
+<div class="eyebrow">05 &nbsp; / &nbsp; Self-play &nbsp; · &nbsp; Model and learning</div>
+<h2>The model wins without the combo.</h2>
+<p>The Windows opponent beat the scripted CPU 96 times in 100 rounds. It landed 292 jabs on grounded opponents and completed zero jab–kick combos. A high win rate against this CPU says little about the range of decisions the opponent shows a human player.</p>
+<table>
+<thead><tr><th>Opponent in player 2</th><th>Wins / 100</th><th>Grounded jabs landed</th><th>Jab → kick combos</th></tr></thead>
+<tbody><tr><td>Trained policy</td><td>96</td><td>292</td><td>0</td></tr>
+<tr><td>Same policy with a test rule</td><td>100</td><td>182</td><td>164</td></tr></tbody></table>
+<p class="small">The test rule chooses K at the next scheduled decision after a grounded jab hits, while the follow-up is still possible. It keeps the six-tick decision cadence. Both runs used CPU seeds 500000–500099 from the standard opening. Different choices change later opportunities. The second row is a scripted diagnostic, with no training or model edits.</p>
+<p>The <a href="../../game/ml/checkpoints/selfplay.json">original policy</a> compresses 25 observations into five distance bands and five opponent situations. It ignores its own landed jab, the wall and most timing information. Against a grounded opponent in hitstun, its choices across increasing distances are jab, advance, uppercut, jump and dash. Kick never appears.</p>
+<h3>Keep training accessible</h3>
+<p>Keep a small table. Give it separate decisions after a landed jab, when pinned, when the opponent is rising and when close enough to throw. Test all six possible offsets between a hit and a model decision. Share a legal input buffer across humans and agents. Do not give the bot access to the human’s unexecuted input.</p>
+<p>Keep action IDs 0–8 stable. Version the observation and policy formats, decode new actions separately from animation state IDs, and update both <a href="../../game/ml/self_play.gd">Godot self-play</a> and the <a href="../../game/ml/fight_env.py">Python interface</a> before retraining. Retain the previous policy as a benchmark. Include walking, guarding and jumping opponents because the <a href="../../game/ml/README.md">earlier walking test</a> ran out the clock in all 13 openings.</p>
+</section>
+<section id="plan">
+<div class="eyebrow">06 &nbsp; / &nbsp; Playtest plan</div>
+<h2>How to decide what stays</h2>
+<ol>
+<li><b>Fix the loop first.</b> Run every response at both walls, in both seats. Require a reliable guard after knockdown and a punish on a read. Test throw versus jab, jump, retreat, block and another throw. Reject forced repeats and verify that ordinary guard still stops strikes.</li>
+<li><b>Compare two short sets.</b> Let each pair play five rounds with the new defense, then five with the jab pass added. Reverse order for half the pairs. Alternate seats. Begin some rounds cornered and some with a fighter at 18 health. Track the chosen ending per landed jab in each situation, time without control and timeouts.</li>
+<li><b>Listen before tuning.</b> Ask what their opponent did, what they tried next and why. Keep the pass if people intentionally trade damage for position and can explain the escape. If they always choose one route, tune its payoff or cut it. Match the human scenarios in self-play and look for repetitive wins.</li>
+</ol>
+</section>
+<div class="method">
+<b>Scope and reproduction</b>
+<p>Game-specific findings use Godot 4.7.2 and the project’s <a href="v1/sim.gd">combat simulator</a> with the Windows <a href="../../game/ml/checkpoints/selfplay.json">policy override</a>. These are automated tests. No human playtest, balance pass or new training run was conducted. The throw, side switch and optional systems are design proposals. Only the guard change and model decision rule were tested as variants.</p>
+<details><summary>Repeat the measurements in PowerShell</summary>
+<p>Run from the project root with Godot on PATH. This refreshes the adjacent JSON file. The brief contains a snapshot of the reported results.</p>
+<pre>Godot_v4.7.2-stable_win64_console.exe --headless --path game --log-file (Join-Path $env:TEMP 'inkstrike-measure.log') --script ../research/inkstrike/measure.gd</pre>
+<p>Compare the simulator and policy hashes in the JSON before comparing results. The probe checks controls delivered to the simulation. Animation recognition, physical input timing and perceived fairness require people playing the game.</p>
+</details>
+</div>
+<footer><span class="brand"><i></i>INKSTRIKE</span><span><a href="measure.gd">Test script</a> &nbsp; · &nbsp; <a href="measurements.json">Results</a> &nbsp; · &nbsp; <a href="../../Fighting%20Game%20Design.html">Full design guide</a></span></footer>
+</main>
+<script>
+const measuredKick={"contact":[[91,193]],"punish":{"jab":[[91,116]],"kick":[[91,179]]},"vs_guard_at_100":{"advantage":-10,"blocked":true,"contact":10},"vs_guard_at_tip":{"advantage":-10,"blocked":true,"contact":10},"vs_idle_at_100":{"advantage":-5,"blocked":false,"contact":10},"wall_contact":[[91,193]],"wall_punish":{"jab":[[91,130]],"kick":[[91,193]]}};
+const byId=id=>document.getElementById(id);
+const slider=byId('range');
+let wall=false;
+function inspect(){
+  const gap=Number(slider.value), inRange=xs=>xs.some(([lo,hi])=>lo<=gap && gap<=hi);
+  const x=305-gap/2,y=305+gap/2;
+  byId('a').setAttribute('transform','translate('+x+' 178)');
+  byId('b').setAttribute('transform','translate('+y+' 178) scale(-1 1)');
+  byId('wall').setAttribute('transform','translate('+(y+56)+' 0)');
+  byId('wall').setAttribute('visibility',wall?'visible':'hidden');
+  byId('rule').setAttribute('d','M'+x+' 198v12m0-6H'+y+'m0-6v12');
+  byId('value').textContent=byId('units').textContent=gap;
+  byId('mid').setAttribute('aria-pressed',String(!wall));
+  byId('corner').setAttribute('aria-pressed',String(wall));
+  for(const b of document.querySelectorAll('[data-gap]')) b.setAttribute('aria-pressed',String(gap===Number(b.dataset.gap)));
+  const result=wall?measuredKick.wall_punish:measuredKick.punish;
+  let verdict,why;
+  if(!inRange(wall?measuredKick.wall_contact:measuredKick.contact)){
+    verdict='Red misses the kick.';
+    why='There is no block. Blue could step in to attack during recovery. This test measures replies after a block only.';
+  }else if(inRange(result.jab)){
+    verdict='Both jab and kick can punish.';
+    why='Blue can answer with a five-tick jab or a ten-tick kick. The kick deals twice the damage, but must start immediately.';
+  }else if(inRange(result.kick)){
+    verdict='Only a kick can punish.';
+    why=wall?'The wall stops blue sliding back. An immediate kick reaches red before guard comes up. A jab falls short.':'A jab falls short. Blue has exactly enough time for the longer kick before red can guard.';
+  }else{
+    verdict='Neither jab nor kick can punish.';
+    why='Guard gives blue a ten-tick head start. Pushback puts red out of reach of both immediate replies.';
+  }
+  byId('verdict').textContent=verdict;
+  byId('why').textContent=why;
+}
+slider.oninput=inspect;
+byId('mid').onclick=()=>{wall=false;inspect()};
+byId('corner').onclick=()=>{wall=true;inspect()};
+for(const b of document.querySelectorAll('[data-gap]')) b.onclick=()=>{slider.value=b.dataset.gap;inspect()};
+inspect();
+</script>
+</body>
+</html>

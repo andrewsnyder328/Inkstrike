@@ -1,0 +1,631 @@
+{
+  "bouts": {
+    "force_chain": false,
+    "p1_scripted": {
+      "air": 111,
+      "grounded_jab": 107,
+      "jab": 114,
+      "jab_kick": 13,
+      "kick": 205,
+      "uppercut": 25,
+      "wins": 4
+    },
+    "p2_model": {
+      "air": 73,
+      "grounded_jab": 292,
+      "jab": 294,
+      "jab_kick": 0,
+      "kick": 323,
+      "uppercut": 228,
+      "wins": 96
+    },
+    "seeds": [
+      500000,
+      500099
+    ]
+  },
+  "corner": {
+    "blockable": {
+      "back": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "dash": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "forward": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "guard": {
+        "first_action": 72,
+        "first_block": 72,
+        "hits": [
+          16
+        ],
+        "hp": 82
+      },
+      "idle": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "jab": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "jump": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "kick": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "uppercut": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      }
+    },
+    "current": {
+      "back": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "dash": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "forward": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "guard": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "idle": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "jab": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "jump": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "kick": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      },
+      "uppercut": {
+        "first_action": 72,
+        "first_block": 0,
+        "hits": [
+          16,
+          72,
+          128,
+          184,
+          240,
+          296
+        ],
+        "hp": 0
+      }
+    },
+    "current_hold_uppercut_vs_guard_after_hit": {
+      "first_action": 72,
+      "first_block": 0,
+      "hits": [
+        16,
+        108,
+        200,
+        292
+      ],
+      "hp": 28
+    },
+    "mirrors": "Checked both seats at both walls for timed sequence"
+  },
+  "diagnostic": {
+    "force_chain": true,
+    "p1_scripted": {
+      "air": 102,
+      "grounded_jab": 69,
+      "jab": 74,
+      "jab_kick": 8,
+      "kick": 182,
+      "uppercut": 20,
+      "wins": 0
+    },
+    "p2_model": {
+      "air": 74,
+      "grounded_jab": 182,
+      "jab": 186,
+      "jab_kick": 164,
+      "kick": 464,
+      "uppercut": 172,
+      "wins": 100
+    },
+    "seeds": [
+      500000,
+      500099
+    ]
+  },
+  "godot": "4.7.2-stable (official)",
+  "jab_then_kick": {
+    "10": {
+      "blocked": [],
+      "kick_started": [],
+      "two_hits": []
+    },
+    "11": {
+      "blocked": [],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": [
+        [
+          91,
+          130
+        ]
+      ]
+    },
+    "12": {
+      "blocked": [],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": [
+        [
+          91,
+          130
+        ]
+      ]
+    },
+    "13": {
+      "blocked": [],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": [
+        [
+          91,
+          130
+        ]
+      ]
+    },
+    "14": {
+      "blocked": [],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": [
+        [
+          91,
+          130
+        ]
+      ]
+    },
+    "15": {
+      "blocked": [
+        [
+          91,
+          130
+        ]
+      ],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": []
+    },
+    "16": {
+      "blocked": [
+        [
+          91,
+          130
+        ]
+      ],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": []
+    },
+    "17": {
+      "blocked": [
+        [
+          91,
+          130
+        ]
+      ],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": []
+    },
+    "18": {
+      "blocked": [
+        [
+          91,
+          130
+        ]
+      ],
+      "kick_started": [
+        [
+          91,
+          130
+        ]
+      ],
+      "two_hits": []
+    },
+    "19": {
+      "blocked": [],
+      "kick_started": [],
+      "two_hits": []
+    }
+  },
+  "model_sha256": "14ec8b691011379a17582cc0d30af223f46d70d4b3bddb15d574f6c66d4b0344",
+  "model_vs_grounded_hurt": [
+    "jab",
+    "forward",
+    "uppercut",
+    "jump",
+    "dash"
+  ],
+  "sim_sha256": "a5625a84f94c2fec60973532e1923f87ba2ee2a5b06cb19ac912282907150093",
+  "spacing": {
+    "jab": {
+      "contact": [
+        [
+          91,
+          130
+        ]
+      ],
+      "punish": {
+        "jab": [],
+        "kick": []
+      },
+      "vs_guard_at_100": {
+        "advantage": -4,
+        "blocked": true,
+        "contact": 5
+      },
+      "vs_guard_at_tip": {
+        "advantage": -4,
+        "blocked": true,
+        "contact": 5
+      },
+      "vs_idle_at_100": {
+        "advantage": 2,
+        "blocked": false,
+        "contact": 5
+      },
+      "wall_contact": [
+        [
+          91,
+          130
+        ]
+      ],
+      "wall_punish": {
+        "jab": [],
+        "kick": []
+      }
+    },
+    "kick": {
+      "contact": [
+        [
+          91,
+          193
+        ]
+      ],
+      "punish": {
+        "jab": [
+          [
+            91,
+            116
+          ]
+        ],
+        "kick": [
+          [
+            91,
+            179
+          ]
+        ]
+      },
+      "vs_guard_at_100": {
+        "advantage": -10,
+        "blocked": true,
+        "contact": 10
+      },
+      "vs_guard_at_tip": {
+        "advantage": -10,
+        "blocked": true,
+        "contact": 10
+      },
+      "vs_idle_at_100": {
+        "advantage": -5,
+        "blocked": false,
+        "contact": 10
+      },
+      "wall_contact": [
+        [
+          91,
+          193
+        ]
+      ],
+      "wall_punish": {
+        "jab": [
+          [
+            91,
+            130
+          ]
+        ],
+        "kick": [
+          [
+            91,
+            193
+          ]
+        ]
+      }
+    },
+    "test_blockable_uppercut": {
+      "contact": [
+        [
+          91,
+          175
+        ]
+      ],
+      "punish": {
+        "jab": [
+          [
+            91,
+            139
+          ]
+        ],
+        "kick": [
+          [
+            91,
+            175
+          ]
+        ]
+      },
+      "vs_guard_at_100": {
+        "advantage": -15,
+        "blocked": true,
+        "contact": 16
+      },
+      "vs_guard_at_tip": {
+        "advantage": -14,
+        "blocked": true,
+        "contact": 17
+      },
+      "vs_idle_at_100": {
+        "advantage": 21,
+        "blocked": false,
+        "contact": 16
+      },
+      "wall_contact": [
+        [
+          91,
+          175
+        ]
+      ],
+      "wall_punish": {
+        "jab": [
+          [
+            91,
+            153
+          ]
+        ],
+        "kick": [
+          [
+            91,
+            175
+          ]
+        ]
+      }
+    },
+    "uppercut": {
+      "contact": [
+        [
+          91,
+          175
+        ]
+      ],
+      "punish": {
+        "jab": [],
+        "kick": []
+      },
+      "vs_guard_at_100": {
+        "advantage": 21,
+        "blocked": false,
+        "contact": 16
+      },
+      "vs_guard_at_tip": {
+        "advantage": 22,
+        "blocked": false,
+        "contact": 17
+      },
+      "vs_idle_at_100": {
+        "advantage": 21,
+        "blocked": false,
+        "contact": 16
+      },
+      "wall_contact": [
+        [
+          91,
+          175
+        ]
+      ],
+      "wall_punish": {
+        "jab": [],
+        "kick": []
+      }
+    }
+  }
+}
