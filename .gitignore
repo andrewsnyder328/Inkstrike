@@ -1,0 +1,18 @@
+# Packaged game builds are distributed with GitHub releases.
+/build/*.exe
+/build/*.pck
+/build/*.zip
+/build/*.avi
+/build/*.tmp
+*.log
+.godot/
+__pycache__/
+.venv/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+Thumbs.db
+.DS_Store

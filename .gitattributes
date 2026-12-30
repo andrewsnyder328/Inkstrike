@@ -1,0 +1,7 @@
+* text=auto
+*.cmd text eol=crlf
+*.gd text eol=lf
+*.png binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
